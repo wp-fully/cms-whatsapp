@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+  .elementor-column-gap-default>.elementor-column>.elementor-element-populated {
+    padding: 0 !important;
+}
+        header,
+    .elementor-location-footer {
+      display: none !important;
+    }
+    
+    .elementor-12807 .elementor-element.elementor-element-286b4ad {
+    width: 100% !important;
+    max-width: 100% !important;
+
+}
+    
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --active-bg: #198b17;
+      --dark: #f4f4f4;
+    }
+
+    #page-container {
+      display: grid;
+      grid-template-columns: 1fr 4fr 1fr;
+      grid-template-areas:
+        "header header header "
+        "aside main main"
+        "aside main main";
+      gap: 8px;
+      align-items: start;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background-color: transparent;
+      font-size: 18px;
+    }
+
+    #header {
+      grid-area: header;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      background-color: var(--bg);
+      position: sticky;
+      top: 0px;
+      /* height: 60px; */
+    }
+
+    #header button {
+        color: black; 
+        font-weight: 600;
+      padding: 16px 0;
+      border-radius: 0 !important;
+      background-color: transparent !important;
+    }
+
+    .header-btn-active {
+      color: #ffffff !important;
+      position: relative;
+    }
+
+.header-btn-active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -5px;
+      left: -5px;
+      bottom: 0;
+      background-color: var(--active-bg);
+      z-index: -1;
+    }
+
+    aside {
+      background-color: var(--bg);
+      grid-area: aside;
+      height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      position: sticky;
+      top: 70px;
+    }
+
+    aside button {
+      background-color: #ffffff;
+      width: 100%;
+      padding: 8px 0;
+    }
+
+    .aside-btn-active {
+      color: #ffffff;
+      background-color: var(--active-bg);
+    }
+/* Main Style */
+    main {
+      grid-area: main;
+      /*padding: 16px;*/
+    }
+
+    #page-content > section {
+      display: none;
+    }
+
+    .active-section {
+      display: block !important;
+      padding: 0 30px;
+    }
+/* End Main Style */
+/* Forms Page Style  */
+#forms-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr ;
+  gap: 24px;
+  text-align: center;
+  padding: 0 24px;
+}
+#forms-grid .forms-box{
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease-in-out;
+}
+#forms-grid .forms-box:hover{
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  transform: scale(1.01);
+}
+#forms-grid .forms-box h2{
+  font-size: 18px;
+  font-weight: bold;
+}
+#forms-grid .forms-box h3{
+  font-size: 16px;
+  font-weight: bold;
+  color: #198b17;
+}
+#forms-grid .forms-box .forms-btns{
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+#forms-grid .forms-box .forms-btns button{
+  background-color: #002e65;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+#forms-grid .forms-box .forms-btns button:hover{
+  background-color: #205ca5;  
+}
+
+/* prices-grid  */
+#prices-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  text-align: center;
+  padding: 0 24px;
+}
+#prices-grid .prices-box{
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+}
+#prices-grid .prices-box h2{
+  font-size: 18px;
+  font-weight: bold;
+}
+#prices-grid .prices-box h3{
+  font-size: 16px;
+  font-weight: bold;
+}
+#prices-grid .prices-box h3 span{
+  color: #ce0e0e;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+#prices-grid .prices-box a{
+  background: #002d64;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    width: 100%;
+}
+#prices-grid .prices-box a:hover{
+  background: #205ca5;
+}
+#show-sid{
+  background-color: #002d64;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 17px;
+  display: none;
+}
+@media (max-width: 768px) {
+  #page-content{
+    padding-top: 20px;
+  }
+  #header {
+      top: 40px;
+      z-index: 9999999999;
+    }
+    aside {
+      top: 100px;
+    }
+  #show-sid{
+  display: block;
+  position: fixed;
+  top: 0;
+ left: 0;
+ right: 0;
+}
+  #forms-grid{
+
+  grid-template-columns: 1fr  ;
+
+}
+#prices-grid{
+  grid-template-columns: 1fr;
+
+}
+}
+  </style>
+  <!-- ##### -->
+  <style>
+
+    a{
+      text-decoration: none;
+      color: inherit;
+    }
+    body {
+      --sb-track-color: #232e33;
+      --sb-thumb-color: #ffffff;
+      --sb-size: 1px;
+    }
+
+    main {
+      margin-top: 0 !important;
+      grid-area: main;
+    }
+
+    body::-webkit-scrollbar {
+      width: var(--sb-size);
+    }
+
+    body::-webkit-scrollbar-track {
+      background: var(--sb-track-color);
+      border-radius: 1px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: var(--sb-thumb-color);
+      border-radius: 1px;
+    }
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --fixed-space: 270px;
+      --dark: rgb(244 244 244);
+      --text-color: #000000;
+      --dark-2: rgb(255 255 255);
+      --hover-color: rgb(29, 194, 26);
+    }
+
+    /* Global Style */
+    button {
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-radius: 0 !important;
+    }
+
+    /*End Global Style */
+    body {
+      background-color: var(--dark-2);
+      color: var(--text-color);
+    }
+
+    aside {
+      grid-area: aside;
+      width: var(--fixed-space);
+      background-color: var(--dark);
+      display: block;
+    }
+
+    #button-group {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+    }
+
+    #button-group button {
+      outline: none;
+      border: none;
+      padding: 10px;
+      background-color: var(--dark-2);
+      color: var(--text-color);
+      font-size: 17px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    #button-group button:hover,
+    #button-group .active {
+      background-color: var(--hover-color) !important;
+    }
+
+    input:focus,
+    input {
+      outline: none;
+      border: none;
+    }
+
+    /* Content Style */
+    #content {
+      padding-top: 0;
+    }
+
+    #search,
+    #groups-data,
+    #view-message {
+      box-shadow: 0 0 40px 0px rgba(255, 255, 255, 0.2);
+      padding-right: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+
+    }
+
+    /* search */
+    #search {
+      padding-right: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    #search-input {
+      padding: 10px;
+      border-radius: 5px;
+      outline: none;
+      transition: 0.3s;
+      border: 2px solid var(--dark);
+      font-size: 19px;
+      font-weight: bold;
+      caret-color: red;
+    }
+
+    #search-input.error {
+      border: 2px solid red;
+      background-color: #ffe6e6;
+    }
+
+    aside h3 {
+      text-align: center;
+      margin-top: 33px;
+    }
+
+    #group-count {
+      color: var(--hover-color);
+      font-size: 24px;
+      padding-inline: 10px;
+    }
+
+    /* Groups Data */
+    #groups-data {
+      padding: 1rem !important;
+      background-color: var(--dark);
+    }
+
+    .section-title {
+      text-align: center;
+      padding-bottom: 1rem;
+      font-size: 24px;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      gap: 10px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 5px;
+    }
+
+    /* View Message */
+    #view-message {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      padding: 10px !important;
+      gap: 10px;
+    }
+
+    #message-body,
+    #me {
+      background-color: var(--dark);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    #me div {
+      border-bottom: 2px solid #a49c9c8a;
+      padding-block: 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .unselectGroup {
+      background: transparent;
+      position: relative;
+      border: none;
+      font-size: 16px;
+    }
+
+    .unselectGroup::after {
+      content: "إلغاء ";
+      position: absolute;
+      top: 0;
+      left: 100%;
+      transition: all 0.5s ease-in-out;
+      color: var(--text-color);
+      background: #ff0000a1;
+      padding: 2px 17px;
+      border-radius: 11px;
+      width: 0px;
+      opacity: 0;
+    }
+
+    .unselectGroup:hover.unselectGroup::after {
+      opacity: 1;
+      width: 70px;
+    }
+
+    #message-body>div {
+      display: none;
+    }
+
+    #message-body .active {
+      display: block;
+    }
+
+    #groupCheckboxes {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.6s ease-in-out;
+    }
+
+    #groupCheckboxes.show {
+      max-height: 10000px;
+    }
+
+    .message-title+button,
+    .btn-nursing,
+    .general-message-btn {
+      background: #0f2b46;
+      color: var(--sb-thumb-color);
+      padding: 10px 30px;
+      border: none;
+      margin-inline: auto;
+      display: block;
+      font-size: 17px;
+      margin-top: 20px;
+      box-shadow: 0 0 40px 0px rgba(255, 255, 255, 0.2);
+      transition: all 0.6s ease-in-out;
+    }
+
+    .message-title+button:hover,
+    .general-message-btn:hover {
+      box-shadow: 0 0 116px 10px rgb(255 255 255);
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.922);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .popup h3 {
+      color: #333;
+    }
+
+    .popup button {
+      background-color: #dc3545;
+      padding: 10px 20px;
+      color: var(--sb-thumb-color);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .popup button:hover {
+      background-color: #c82333;
+    }
+
+    .form-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 95%;
+      margin: auto;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .form-group label {
+      display: none;
+    }
+
+    .message-title {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+  </style>
+ <style>
+
+  @media (max-width: 550px) {
+    #content {
+      margin-right: 0 !important;
+      padding: 5px;
+    }
+
+    aside {
+      display: none;
+      background-color: rgba(3, 17, 1, 0.897);
+      width: 100%;
+    }
+
+    #page-container {
+      display: block;
+
+    }
+#header {
+    gap: 11px;
+    font-size: 13px;
+}
+#forms-grid,.active-section{padding:0;}
+#forms-grid .forms-box .forms-btns {
+
+    gap: 2px;
+     align-items: stretch; 
+    flex-direction: column;
+}
+
+
+    .checkbox-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #view-message {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .container {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    .sh {
+      display: block;
+      padding-top: 40px;
+    }
+  }
+  #alert_phone{
+    display: none;
+    position: fixed;top: 8px;
+    left: 20px; 
+    background-color: #d84251; 
+    color: #ffffff; 
+    padding: 10px 30px;
+    border-radius: 12px; 
+    z-index: 999999;
+  }
+
+  /* Nursing Groups Style */
+#nursing-groups-section {
+  margin: 20px 0;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+}
+
+#nursing-groups-section h3 {
+  text-align: center;
+  color: #002d64;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.nursing-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.nursing-checkbox-grid label {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  padding: 8px;
+  border: 2px solid #dee2e6;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: right;
+  gap: 8px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.nursing-checkbox-grid label:hover {
+  border-color: #007bff;
+  background-color: #f8f9ff;
+}
+
+.nursing-checkbox-grid input[type="checkbox"]:checked + span {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.nursing-checkbox-grid input[type="checkbox"] {
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .nursing-checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+  <div id="show-sid">👆 اضغط هنا لاختيار نوع الرساله </div>
+  <div id="page-container">
+  <div id="header"><!--  From JS code --></div>
+  <!-- <aside id="aside"> From JS code</aside> -->
+
+  <div id="alert_phone">
+    <span>نحتاج لتحديث الربط من جوال الدكتور</span>
+  </div>
+  <aside id="aside-men">
+    <h3>
+      تم تحديد
+      <span style="color: red; font-size: 24px" id="selectedGroupsCount">0</span>
+      مجموعات
+    </h3>
+    <div id="button-group"></div>
+  </aside>
+  <main>
+    <div id="page-content">
+      <section class="active-section " data-target="whatsapp_groups" id="whatsapp_groups">
+        <section  id="content"  class="contentGroup">
+          <section id="search">
+            <input type="text" id="search-input" placeholder="ابحث باسم المجموعة 🔍" />
+          </section>
+          <section id="groups-data">
+            <button id="view-groupCheckboxes" style="
+                  border-radius: 0;
+                  border: none;
+                  background: transparent;
+                  font-size: 27px;
+                  padding: 0;
+                ">
+              🔻
+            </button>
+            <div class="section-title">
+              قم بـإخـتـيـار المجموعـة ✅<span>يوجد <span id="group-count">0</span> مجموعة</span>
+            </div>
+            <div id="groupCheckboxes" class="checkbox-grid"></div>
+          </section>
+          <section id="view-message">
+            <div id="message-body">
+              <div id="sendNotification" class="active">
+                <div id="normal-message">
+                  <h2 class="message-title">هنا رسالة طلب الخدمة</h2>
+                  <div class="form-group">
+                    <label for="region">حي:</label>
+                    <input type="text" id="region" placeholder="ادخل الحي" />
+                  </div>
+                  <div class="form-group">
+                    <label for="type">النوع:</label>
+                    <input type="text" id="type" placeholder="ادخل نوع الخدمة " />
+                  </div>
+                  <div class="form-group">
+                    <label for="status">معلومات عن الحالة:</label>
+                    <textarea style="min-height: 100px" id="status" placeholder="اكتب تفاصيل الحالة هنا..."></textarea>
+                  </div>
+                  <button class="general-message-btn" onclick="sendMessage()">
+                    إرسال الرسالة
+                  </button>
+                </div>
+              </div>
+              <div id="sendPublicMessage">
+                <div id="general-message" class="tab-content">
+                  <h2 class="message-title">هنا الرسالة العامة اكتب ما تريد</h2>
+                  <div>
+                    <textarea id="global-message" style="
+                          height: 200px;
+                          width: 100%;
+                          padding: 10px;
+                          outline: none;
+                        " placeholder="اكتب الرسالة العامة ⚠⚠ ..."></textarea>
+                  </div>
+                  <button class="general-message-btn" onclick="sendGlobalMessage()">
+                    ارسال الرسالة العامة
+                  </button>
+                </div>
+              </div>
+              <div id="sendBasedOnPrice">
+                <div id="pricing-message" class="tab-content">
+                  <h2 class="message-title">هنا الرسالة التابعة لاقل سعر</h2>
+                  <div class="form-group">
+                    <input type="text" id="city2" placeholder="ادخل المدينة" />
+                  </div>
+                  <div class="form-group">
+                    <input type="text" id="region2" placeholder="ادخل الحي" />
+                  </div>
+                  <div class="form-group">
+                    <input type="text" id="location2" placeholder="ادخل الموقع" />
+                  </div>
+                  <div class="form-group">
+                    <input type="text" id="type2" placeholder=" ادخل نوع الخدمة" />
+                  </div>
+                  <div class="form-group">
+                    <input type="text" id="price2" placeholder="المبلغ المدفوع بالزيارة" />
+                  </div>
+                  <div class="form-group">
+                    <textarea style="min-height: 100px" id="status2" placeholder="اكتب تفاصيل الحالة هنا..."></textarea>
+                  </div>
+    
+                  <button class="general-message-btn" onclick="sendMessagePricingMessage()">
+                    إرسال الرسالة
+                  </button>
+                </div>
+              </div>
+              <div id="highDemandExpected">
+                <h2 class="message-title">إرسال طلب مرتفع اليوم</h2>
+                <button onclick="showGlobalPopup('PopupUpMessage')">
+                  ارسال طلب مرتفع
+                </button>
+              </div>
+              <div id="paymentOnDelivery">
+                <h2 class="message-title">إرسال طلب سداد كاش</h2>
+                <button onclick="showGlobalPopup('PopupCash')">
+                  ارسال طلب سداد كاش
+                </button>
+              </div>
+              <div id="sendCancellation">
+                <h2 class="message-title">هنا رسالة الغاء الطلب</h2>
+                <button onclick="showGlobalPopup('PopupCancelledOrder')">
+                  ارسال الغاء الطلب
+                </button>
+              </div>
+
+<div id="nursing-residence">
+  <h2 class="message-title">هنا طلب اقامة التمريض</h2>
+  
+  <!-- قسم اختيار المجموعات -->
+  <div id="nursing-groups-section">
+    <h3>اختر المجموعات لإرسال الطلب 📋</h3>
+    <div id="nursing-checkboxes" class="nursing-checkbox-grid">
+      <!-- سيتم إنشاؤها بـ JavaScript -->
+    </div>
+    <div style="text-align: center; color: #666; font-size: 14px;">
+      تم اختيار <span id="nursing-selected-count" style="color: #007bff; font-weight: bold;">0</span> مجموعة
+    </div>
+  </div>
+
+  <label for="pdf-file" class="custom-file-label" style="display: inline-block;
+                        background-color: #007bff;
+                        color: #fff;
+                        padding: 10px 20px;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        text-align: center;
+                        font-size: 16px;">
+    رفع ملف PDF
+  </label>
+  <input type="file" id="pdf-file" accept=".pdf" style="display: none;">
+  <span id="file-name" style="margin-left: 10px; font-size: 14px; color: #333;"></span>
+  <button id="send-button" class="btn-nursing">
+    ارسال الطلب
+  </button>
+</div>
+
+            </div>
+            <div id="me"></div>
+          </section>
+        </section>
+      </section>
+
+      <section data-target="forms"><div id="forms-grid"><!--  From JS code --></div></section>
+      <section data-target="nursing_residency_request_form"><iframe src="https://thaat.co/forms-group/" style="width: 100%;height: 89vh;" title="form"></iframe></section>
+      <section data-target="prices_and_files"><div id="prices-grid"><!--  From JS code --></div></section>
+      <section data-target="adeed_prices">
+        <br>
+
+<a href="https://docs.google.com/spreadsheets/d/16e7W4TDihRjC5BaguQlsAv51KFMkwkvx4KQ7jt8doxE/edit?usp=sharing" target="_blank" style="background-color: #002d64;padding:10px 30px; margin:15px ;color:#fff">اسعار عضيد</a>
+
+<br>
+<br>
+<table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 18px;">
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">نوع المقابلة:</td>
+    <td style="padding: 10px;">مقابلة <strong>أونلاين</strong> أو <strong>حضوري</strong> في المكتب</td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">مكان المقابلة:</td>
+    <td style="padding: 10px;">حضوري بمكتب عضيد أو عبر الزوم حسب طلب العميل<br><strong>الموقع:</strong> مرفق الموقع</td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">ساعات المقابلات:</td>
+    <td style="padding: 10px;">
+      حضوري: من <strong>٩ صباحاً</strong> إلى <strong>٥ مساءً</strong><br>
+      أونلاين: من <strong>٩ صباحاً</strong> إلى <strong>٩ مساءً</strong>
+    </td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">اختيار العميل:</td>
+    <td style="padding: 10px;">
+      طبعاً، العميل يقدر يعمل مقابلة مع أكثر من وحدة وبعدها يختار الأنسب.<br>
+      بنوفر <strong>الجنسيات المطلوبة</strong> سواء بشكل فردي أو <strong>٣ مساعدات</strong> في نفس المقابلة.
+    </td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">التوفير:</td>
+    <td style="padding: 10px;">
+      داخل الرياض: خلال <strong>٣ ساعات</strong><br>
+      خارج الرياض: خلال <strong>٨ ساعات</strong> (حسب المكان وتوفر التذاكر)
+    </td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">اللغة:</td>
+    <td style="padding: 10px;">بيتكلموا <strong>العربية</strong> على الأقل أهم الجمل والكلمات، ومدرّبين عليها.</td>
+  </tr>
+  <tr>
+    <td style="font-weight: bold; color: #005bac; vertical-align: top; padding: 10px;">الجنسية:</td>
+    <td style="padding: 10px;">
+      <span>كينيه</span><br>
+      <span>اثيوبيه</span><br>
+      <span>نيجيريه</span>
+    </td>
+  </tr>
+</table>
+
+<br>
+        <img src="https://thaat.co/wp-content/uploads/ad.jpg" style="width: 100%;" alt=""></section>
+    </div>
+  </main>
+      <!-- popup -->
+      <section>
+        <div id="popup" class="popup-overlay">
+          <div class="popup">
+            <h3 id="popupMessage">الرسالة</h3>
+            <button onclick="  closeGlobalPopup('popup')">إغلاق</button>
+          </div>
+        </div>
+  
+        <div id="PopupCancelledOrder" class="popup-overlay">
+          <div class="popup">
+            <button
+              onclick="sendGLMessage(`🛑 تنويه 🛑\n\nتم تحويل حالة الطلب المفتوح اعلاه الى {{طلب معلق}} وسيتم الغاءه و إغلاقه تلقائياً !\n\nسنوافيكم بطلبات أخرى جديدة عند وصول طلب جديد`,'PopupCancelledOrder')">
+              إرسال الرسالة
+            </button>
+            <button onclick="  closeGlobalPopup('PopupCancelledOrder')">
+              إغلاق
+            </button>
+          </div>
+        </div>
+  
+        <div id="PopupCash" class="popup-overlay">
+          <div class="popup">
+            <button
+              onclick="sendGLMessage(`*تنويه رسالة آلية* 🟥🟥🟥\n\n*لديكم طلب مفتوح سداده عند الوصول* ،،، \n\n- تم ارسال ملف قوائم اسعار الخدمات الاضافية للمريض عن طريق النظام لدينا ليكون المريض على اطلاع بأسعار الخدمات المتوقعه التي يحددها الطبيب.\n\n- يرجى قبل البدء بالخدمات الاضافية تحديد اسماء الخدمات *ومناقشتها مع المريض* ليتسنى لنا اخد موافقة المريض على السعر *النهائي للحصول على الخدمات الاضافية سواء من خلالنا او من خلالكم *وذلك قبل البدء بالخدمة\n\n- يًترك للفريق الطبي حرية اختيار استكمال السداد من عدمه قبل البدء بالخدمات حسب الحالة الطبية للمريض وقرار الفريق الطبي.\n\n- يرجى عدم مغادرة الموقع لحين تأكيد استكمال السداد سواء من خلالنا او من خلالكم  ، ومراعاة تحصيل كافة المبالغ وفق ما يتم تحديده لكم سواء (رسوم كشفية، خدمات اضافية، نسبة ذات ، ضريبة قيمة مضافة عند الإقضاء)\n\n- منصة ذات للرعاية الطبية المنزلية *غير مسؤولة عن متابعة استكمال السداد من العميل في حال مغادرة الفريق الطبي الموقع دون استكمال السداد* لذلك ننصح دائما بعدم تقديم الخدمات الإضافية قبل تحصيل كافة الرسوم من الفريق الطبي.\n\n*منصة ذات للرعاية الطبية المنزلية*`,'PopupCash')">
+              إرسال الرسالة
+            </button>
+            <button onclick="  closeGlobalPopup('PopupCash')">إغلاق</button>
+          </div>
+        </div>
+        <div id="PopupUpMessage" class="popup-overlay">
+          <div class="popup">
+            <button
+              onclick="sendGLMessage(`🛑 *تنويه*🛑\n\n*متوقع حجم طلب مرتفع اليوم*\n\nنرجو من الفريق التواجد وتشكيل اكثر من فريق لعمل زيارات في نفس الوقت ومتابعة القروبات\n `,'PopupUpMessage')">
+              إرسال الرسالة
+            </button>
+            <button onclick="  closeGlobalPopup('PopupUpMessage')">
+              إغلاق
+            </button>
+          </div>
+        </div>
+      </section>
+</div>
+  <script>
+
+
+
+
+
+
+
+// المجموعات المحددة لإرسال إقامة التمريض
+const nursingGroups = [
+  { name: "وطن كير", id: "group_120363421190913466@g.us" },
+  { name: "معين", id: "group_120363401755387145@g.us" },
+  { name: "رفد", id: "group_120363418922744331@g.us" },
+  { name: "كيرفوريو", id: "group_120363383925911857@g.us" },
+  { name: "عضيد", id: "group_120363419607445260@g.us" },
+  { name: "مجموعة خاصه لاختبار الكود", id: "group_120363342633047787@g.us" }
+];
+
+// إنشاء مجموعات التمريض
+function createNursingGroups() {
+  const nursingContainer = document.getElementById("nursing-checkboxes");
+  
+  nursingGroups.forEach((group, index) => {
+    const label = document.createElement("label");
+    label.innerHTML = `
+      <input type="checkbox" id="${group.id}" value="${group.id}">
+      <span>${group.name}</span>
+    `;
+    
+    // إضافة event listener لتحديث العداد
+    const checkbox = label.querySelector('input[type="checkbox"]');
+    checkbox.addEventListener('change', updateNursingCount);
+    
+    nursingContainer.appendChild(label);
+  });
+}
+
+// تحديث عداد المجموعات المختارة للتمريض
+function updateNursingCount() {
+  const checkedBoxes = document.querySelectorAll('#nursing-checkboxes input[type="checkbox"]:checked');
+  document.getElementById('nursing-selected-count').textContent = checkedBoxes.length;
+}
+
+// الحصول على المجموعات المختارة للتمريض
+function getSelectedNursingGroups() {
+  const checkedBoxes = document.querySelectorAll('#nursing-checkboxes input[type="checkbox"]:checked');
+  return Array.from(checkedBoxes).map(checkbox => checkbox.value);
+}
+
+
+    const blockedGroupNames = [
+      "كريسا ذات الاداره",
+      "لميس الذهبي سبا - الموقع الالكتروني",
+      "بيوتي سبا - الموقع الالكتروني",
+      "حنان تمريض عمليات ذات",
+      "باريس سبا - الموقع الالكتروني",
+      "Thaat Content ",
+      "علاج طبيعي جده - ذات عمليات ",
+    ];
+    const TOKEN = "nfhurbdepm7g2lu0";
+    function fetchGroups() {
+      const xhr = new XMLHttpRequest();
+      xhr.withCredentials = false;
+      xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === this.DONE) {
+          const groups = JSON.parse(this.responseText);
+          renderGroups(groups);
+        }
+      });
+      xhr.open(
+        "GET",
+        `https://api.ultramsg.com/instance99013/groups?token=${TOKEN}`
+      );
+      xhr.setRequestHeader(
+        "Content-Type",
+        "application/x-www-form-urlencoded"
+      );
+      xhr.send();
+    }
+    function renderGroups(groups) {
+      const groupContainer = document.getElementById("groupCheckboxes");
+      let groupCount = 0;
+
+      if (Array.isArray(groups)) {
+        groups.forEach(function (group) {
+          if (group.isGroup && !blockedGroupNames.includes(group.name)) {
+            groupCount++;
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = group.id;
+            checkbox.id = "group_" + group.id;
+
+            const label = document.createElement("label");
+            label.htmlFor = checkbox.id;
+            label.appendChild(checkbox);
+            label.appendChild(document.createTextNode(group.name));
+
+            groupContainer.appendChild(label);
+          }
+        });
+
+        document.getElementById("group-count").textContent = groupCount;
+
+        const checkboxes = document.querySelectorAll(
+          "#groupCheckboxes input[type='checkbox']"
+        );
+        checkboxes.forEach((checkbox) => {
+          checkbox.addEventListener("change", () => {
+            displaySelectedGroupsInMe();
+            updateSelectedGroupsCount();
+          });
+        });
+
+        displaySelectedGroupsInMe();
+        updateSelectedGroupsCount();
+      } else {
+        groupContainer.innerText = "نحتاج لتحديث الربط من جوال الدكتور";
+        
+        const alertPhon = document.getElementById("alert_phone");
+alertPhon.style.display = "block";  
+      }
+    }
+    function filterGroups() {
+      const input = document.getElementById("search-input");
+      const filter = input.value.toLowerCase();
+      const checkboxes = document.querySelectorAll("#groupCheckboxes label");
+
+      let found = false;
+
+      checkboxes.forEach(function (label) {
+        const groupName = label.textContent || label.innerText;
+        if (groupName.toLowerCase().includes(filter)) {
+          label.style.display = "";
+          found = true;
+        } else {
+          label.style.display = "none";
+        }
+      });
+
+      if (!found && filter.trim() !== "") {
+        input.classList.add("error");
+      } else {
+        input.classList.remove("error");
+      }
+      // Toggle group checkboxes visibility based on search results
+      const groupCheckboxes = document.getElementById("groupCheckboxes");
+      if (found) {
+        groupCheckboxes.classList.add("show");
+      } else {
+        groupCheckboxes.classList.remove("show");
+      }
+    }
+    document
+      .getElementById("search-input")
+      .addEventListener("input", filterGroups);
+    function createButtons() {
+      const buttonsGroup = document.getElementById("button-group");
+      const buttonData = [
+        { textContent: "⚠ ⚠ إرسـال تـنـوية", location: "sendNotification" },
+        {
+          textContent: "💬 إرسـال رسـالة عـامة",
+          location: "sendPublicMessage",
+        },
+        {
+          textContent: "💲 إرسـال بناءً على السعـر",
+          location: "sendBasedOnPrice",
+        },
+        {
+          textContent: "🏆 متوقع حجم طـلـب مرتـفع",
+          location: "highDemandExpected",
+        },
+        {
+          textContent: "💲 طـلـب سداده عند الوصول",
+          location: "paymentOnDelivery",
+        },
+        {
+          textContent: "🚫 إرسـال رسـالة الـغاء",
+          location: "sendCancellation",
+        },
+        {
+          textContent: " 👩‍⚕️ ارسال إقامة تمريض",
+          location: "nursing-residence",
+        },
+      ];
+
+      buttonData.forEach((item, index) => {
+        const button = document.createElement("button");
+        if (index === 0) {
+          button.classList.add("active");
+        }
+        button.textContent = item.textContent;
+        button.dataset.location = item.location;
+        button.style.borderRadius = "0";
+        button.style.fontSize = "17px ! important";
+
+        button.addEventListener("click", () => {
+          document
+            .querySelector("#button-group .active")
+            ?.classList.remove("active");
+          button.classList.add("active");
+          v(item.location);
+          document.querySelector("aside").classList.toggle("sh")
+          
+        });
+        buttonsGroup.appendChild(button);
+      });
+    }
+    document
+      .getElementById("view-groupCheckboxes")
+      .addEventListener("click", function () {
+        const groupCheckboxes = document.getElementById("groupCheckboxes");
+        const button = document.getElementById("view-groupCheckboxes");
+
+        groupCheckboxes.classList.toggle("show");
+
+        if (groupCheckboxes.classList.contains("show")) {
+          button.textContent = "🔺";
+        } else {
+          button.textContent = "🔻";
+        }
+      });
+
+
+    // الكود الكامل مع التعديلات لرفع الملفات عبر File.io وإرسالها
+    const fileInput = document.getElementById('pdf-file');
+    const fileNameDisplay = document.getElementById('file-name');
+    const sendButton = document.getElementById('send-button');
+    // عرض اسم الملف عند رفعه
+    fileInput.addEventListener('change', function () {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.textContent = fileInput.files[0].name;
+      } else {
+        fileNameDisplay.textContent = '';
+      }
+    });
+
+    // دالة لعرض الرسائل في نافذة منبثقة
+    function showPopup(message) {
+      alert(message); // استبدل هذا الكود بنظام نوافذ منبثقة خاص حسب الحاجة
+    }
+
+
+// استبدال دالة uploadFile
+function uploadFile(file) {
+  return new Promise((resolve, reject) => {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const xhr = new XMLHttpRequest();
+    // استخدام خدمة بديلة
+    xhr.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
+
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        const response = JSON.parse(xhr.responseText);
+        if (response.status === 'success') {
+          // تعديل الرابط حسب استجابة tmpfiles.org
+          const fileUrl = response.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+          resolve(fileUrl);
+        } else {
+          reject('فشل في رفع الملف.');
+        }
+      } else {
+        reject('فشل في رفع الملف.');
+      }
+    };
+
+    xhr.onerror = function () {
+      reject('فشل في الاتصال بالسيرفر.');
+    };
+
+    xhr.send(formData);
+  });
+}
+
+    // دالة لتفريغ تحديد المربعات
+    function clearSelectedCheckboxes() {
+      const checkboxes = document.querySelectorAll('#groupCheckboxes input[type="checkbox"]');
+      checkboxes.forEach(checkbox => (checkbox.checked = false));
+    }
+
+// إرسال الرسالة والملف عند الضغط على زر الإرسال
+sendButton.addEventListener('click', function () {
+  // الحصول على المجموعات المختارة للتمريض
+  const selectedNursingGroups = getSelectedNursingGroups();
+
+  // التحقق من وجود المجموعات والملف
+  if (selectedNursingGroups.length === 0) {
+    showPopup('الرجاء اختيار مجموعة واحدة على الأقل.');
+    return;
+  }
+
+  const file = fileInput.files[0];
+  if (!file) {
+    showPopup('الرجاء رفع ملف قبل الإرسال.');
+    return;
+  }
+
+  // رفع الملف
+  uploadFile(file)
+    .then(fileUrl => {
+      const caption = `مرفق طلب اقامة تمريض له ميزانية محددة يرجى الاطلاع على الملف المرفق وكافة التفاصيل وفي حال امكانية توفير مرافق للطلب 
+
+*ارسل رقم (1)*`;
+
+      selectedNursingGroups.forEach(function (groupId) {
+        // هنا يمكنك إضافة الكود الخاص بإرسال الملف للمجموعات الحقيقية
+        console.log(`إرسال الملف إلى المجموعة: ${groupId}`);
+        console.log(`رابط الملف: ${fileUrl}`);
+        console.log(`النص المرفق: ${caption}`);
+        
+        // مثال على إرسال حقيقي (قم بإلغاء التعليق إذا كان لديك API حقيقي)
+     
+        const data = `token=${TOKEN}&to=${groupId}&filename=${file.name}&document=${fileUrl}&caption=${caption}`;
+        
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'https://api.ultramsg.com/instance99013/messages/document', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        
+        xhr.onload = function () {
+          if (xhr.status === 200) {
+            console.log('تم الإرسال بنجاح:', xhr.responseText);
+          } else {
+            console.error('حدث خطأ أثناء الإرسال:', xhr.statusText);
+          }
+        };
+        
+        xhr.onerror = function () {
+          console.error('فشل في الاتصال بالخادم.');
+        };
+        
+        xhr.send(data);
+      
+      });
+
+      showPopup('تم إرسال الرسالة بنجاح!');
+      
+      // إعادة تعيين النموذج
+      fileInput.value = '';
+      fileNameDisplay.textContent = '';
+      
+      // إلغاء تحديد جميع المربعات
+      const checkboxes = document.querySelectorAll('#nursing-checkboxes input[type="checkbox"]');
+      checkboxes.forEach(checkbox => checkbox.checked = false);
+      updateNursingCount();
+    })
+    .catch(error => {
+      console.error('حدث خطأ أثناء رفع الملف:', error);
+      showPopup('فشل في رفع الملف. يرجى المحاولة مرة أخرى.');
+    });
+});
+    // ================================================
+    function v(id) {
+      document.querySelectorAll("#message-body div").forEach((box) => {
+        document
+          .querySelector("#message-body div.active")
+          ?.classList.remove("active");
+        document.getElementById(id).classList.add("active");
+      });
+    }
+    function displaySelectedGroupsInMe() {
+      const selectedCheckboxes = document.querySelectorAll(
+        "#groupCheckboxes input:checked"
+      );
+
+      const selectedGroups = Array.from(selectedCheckboxes).map(
+        (checkbox) => {
+          const label = document.querySelector(`label[for="${checkbox.id}"]`);
+          return {
+            id: checkbox.id,
+            name: label ? label.textContent.trim() : "غير معروف",
+          };
+        }
+      );
+
+      const targetElement = document.getElementById("me");
+
+      if (targetElement) {
+        if (selectedGroups.length) {
+          targetElement.innerHTML = selectedGroups
+            .map(
+              (group) => `
+              <div>
+                ${group.name} 
+                <button style="background: transparent;padding: 0;" class="unselectGroup" onclick="unselectGroup('${group.id}')">❌</button>
+              </div>
+            `
+            )
+            .join("");
+        } else {
+          targetElement.innerHTML = "<div>لم يتم اختيار أي مجموعة.</div>";
+        }
+      } else {
+        console.error('لا يمكن العثور على العنصر بـ id: "me"');
+      }
+    }
+    function unselectGroup(groupId) {
+      const checkbox = document.getElementById(groupId);
+      if (checkbox) {
+        checkbox.checked = false;
+        displaySelectedGroupsInMe();
+        updateSelectedGroupsCount();
+      }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      createButtons();
+      fetchGroups();
+       createNursingGroups();
+    });
+    // ===================================================
+    function showPopup(message) {
+      var popup = document.getElementById("popup");
+      var popupMessage = document.getElementById("popupMessage");
+
+      popupMessage.textContent = message;
+      popup.style.display = "flex";
+      popup.style.zIndex = "1";
+    }
+    function sendGLMessage(messageBody, closePopupID) {
+      var selectedGroups = [];
+      var checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+      checkboxes.forEach(function (checkbox) {
+        selectedGroups.push(checkbox.value);
+      });
+      if (selectedGroups.length === 0) {
+        showPopup("الرجاء ملء جميع الحقول.");
+        return;
+      }
+
+      selectedGroups.forEach(function (groupId) {
+        var messageUrl = `https://api.ultramsg.com/instance99013/messages/chat?token=${TOKEN}`;
+        var messageData = {
+          to: groupId,
+          body: messageBody,
+        };
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", messageUrl, true);
+        xhr.setRequestHeader(
+          "Content-Type",
+          "application/json;charset=UTF-8"
+        );
+        xhr.send(JSON.stringify(messageData));
+      });
+      closeGlobalPopup(closePopupID);
+      clearSelectedCheckboxes();
+      document.getElementById("selectedGroupsCount").textContent = 0;
+    }
+    //=================================
+    function sendMessage() {
+      var region = document.getElementById("region").value;
+      var type = document.getElementById("type").value;
+      var status = document.getElementById("status").value;
+
+      var selectedGroups = [];
+      var checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+      checkboxes.forEach(function (checkbox) {
+        selectedGroups.push(checkbox.value);
+      });
+
+      if (selectedGroups.length === 0 || !region || !type || !status) {
+        showPopup("الرجاء ملء جميع الحقول.");
+        return;
+      }
+      var messageBody = `🛑 تنويه 🛑\n\n *طلب متوقع الآن* !\n\n *حي*:\n ${region}\n\n*النوع*:\n ${type}\n\n*الحالة*:\n ${status}\n\nسنوافيكم بالتفاصيل عند وجود ما يستجد بخصوص الطلب، في حال تواجد الفريق يرجى كتابة (1)`;
+      selectedGroups.forEach(function (groupId) {
+        var messageUrl = `https://api.ultramsg.com/instance99013/messages/chat?token=${TOKEN}`;
+        var messageData = {
+          to: groupId,
+          body: messageBody,
+        };
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", messageUrl, true);
+        xhr.setRequestHeader(
+          "Content-Type",
+          "application/json;charset=UTF-8"
+        );
+        xhr.send(JSON.stringify(messageData));
+      });
+      showPopup("تم إرسال الرسالة.");
+      clearSelectedCheckboxes();
+      document.getElementById("selectedGroupsCount").textContent = 0;
+    }
+    //=================================
+    function sendMessagePricingMessage() {
+      var region2 = document.getElementById("region2").value;
+      var type2 = document.getElementById("type2").value;
+      var status2 = document.getElementById("status2").value;
+      var price2 = document.getElementById("price2").value;
+      var city2 = document.getElementById("city2").value;
+      var location2 = document.getElementById("location2").value;
+
+      var selectedGroups = [];
+      var checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+      checkboxes.forEach(function (checkbox) {
+        selectedGroups.push(checkbox.value);
+      });
+
+      if (selectedGroups.length === 0 || !region2 || !type2 || !status2) {
+        showPopup("الرجاء ملء جميع الحقول.");
+        return;
+      }
+
+      var messageBody = `
+🛑 *تنويه* 🛑
+\n
+*عندي طلب له قدرة سداد محددة وفق لميزانية أسرة المريض*
+\n
+*المدينة:* \n ${city2}
+\n
+*الحي:* \n ${region2}
+\n
+*الموقع:* \n${location2}
+\n
+*المبلغ المدفوع بالزيارة:* \n${price2}
+\n
+*وصف مختصر للحالة:* \n ${status2}
+\n
+*في حال رغبتكم بقبول الطلب يرجى ارسال رقم (1)*
+\n
+`;
+
+      selectedGroups.forEach(function (groupId) {
+        var messageUrl = `https://api.ultramsg.com/instance99013/messages/chat?token=${TOKEN}`;
+        var messageData = {
+          to: groupId,
+          body: messageBody,
+        };
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", messageUrl, true);
+        xhr.setRequestHeader(
+          "Content-Type",
+          "application/json;charset=UTF-8"
+        );
+        xhr.send(JSON.stringify(messageData));
+      });
+      showPopup("تم إرسال الرسالة.");
+      clearSelectedCheckboxes();
+      document.getElementById("selectedGroupsCount").textContent = 0;
+    }
+    // ===================================================
+    function showGlobalPopup(id) {
+      var popup = document.getElementById(id);
+      popup.style.display = "flex";
+    }
+    function closeGlobalPopup(popupID) {
+      var popup = document.getElementById(popupID);
+      if (popupID == "popup") {
+        document.getElementById("PopupUpMessage").style.display = "none";
+        document.getElementById("PopupCash").style.display = "none";
+        document.getElementById("PopupCancelledOrder").style.display = "none";
+      }
+      popup.style.display = "none";
+    }
+    function sendGlobalMessage() {
+      var selectedGroups = [];
+      var messageBody = document.getElementById("global-message").value;
+      var checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+
+      checkboxes.forEach(function (checkbox) {
+        selectedGroups.push(checkbox.value);
+      });
+
+      // التحقق من أن الرسالة ليست فارغة
+      if (!messageBody.trim()) {
+        showPopup("الرجاء إدخال نص الرسالة!");
+        return;
+      }
+
+      // التحقق من أن هناك مجموعات مختارة
+      if (selectedGroups.length === 0) {
+        showPopup("الرجاء اختيار مجموعة واحدة على الأقل لإرسال الرسالة!");
+        return;
+      }
+
+      selectedGroups.forEach(function (groupId) {
+        var messageUrl = `https://api.ultramsg.com/instance99013/messages/chat?token=${TOKEN}`;
+        var messageData = {
+          to: groupId,
+          body: messageBody,
+        };
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", messageUrl, true);
+        xhr.setRequestHeader(
+          "Content-Type",
+          "application/json;charset=UTF-8"
+        );
+        xhr.send(JSON.stringify(messageData));
+      });
+      showPopup("تم إرسال الرسالة.");
+      clearSelectedCheckboxes();
+      document.getElementById("selectedGroupsCount").textContent = 0;
+    }
+    //=================================
+    function clearSelectedCheckboxes() {
+      var checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+      checkboxes.forEach(function (checkbox) {
+        checkbox.checked = false;
+      });
+    }
+    function updateSelectedGroupsCount() {
+      const checkboxes = document.querySelectorAll(
+        '#groupCheckboxes input[type="checkbox"]:checked'
+      );
+      const selectedCount = checkboxes.length;
+      document.getElementById("selectedGroupsCount").textContent =
+        selectedCount;
+    }
+    document.addEventListener("change", function (event) {
+      if (event.target.matches('#groupCheckboxes input[type="checkbox"]')) {
+        updateSelectedGroupsCount();
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   <script>
+      document.getElementById("show-sid").addEventListener("click", () => {
+      document.querySelector("aside").classList.toggle("sh")
+    })
+    
+    const headerTabs = [
+  { title: "مجموعات وتساب", target: "whatsapp_groups", isActive: true },
+  { title: "النماذج", target: "forms", isActive: false },
+  {
+    title: "نموذج طلب اقامة تمريض",
+    target: "nursing_residency_request_form",
+    isActive: false,
+  },
+  { title: " الاسعار و الملفات", target: "prices_and_files", isActive: false },
+  { title: "اسعار عضيد", target: "adeed_prices", isActive: false },
+];
+
+const header = document.getElementById("header");
+// Render header buttons with `data-target`
+header.innerHTML = headerTabs
+  .map(
+    (tab) =>
+      `<button class="header-btn ${
+        tab.isActive ? "header-btn-active" : ""
+      }" data-target="${tab.target}">
+         ${tab.title}
+       </button>`
+  )
+  .join("");
+
+// Function to handle active button switching
+function changeActiveButton(parentSelector, buttonSelector, activeClass) {
+  const parent = document.querySelector(parentSelector);
+  if (!parent) return;
+
+  parent.addEventListener("click", function (event) {
+    const clickedElement = event.target;
+    if (!clickedElement.matches(buttonSelector)) return;
+
+    parent
+      .querySelectorAll(buttonSelector)
+      .forEach((btn) => btn.classList.remove(activeClass));
+    clickedElement.classList.add(activeClass);
+  });
+}
+
+// Activate header and aside button switching
+changeActiveButton("#header", ".header-btn", "header-btn-active");
+
+// Function to toggle active sections
+function changeActivePage(
+  parentSelector,
+  buttonSelector,
+  sectionSelector,
+  activeClass
+) {
+  const parent = document.querySelector(parentSelector);
+  // const aside = document.querySelector("aside");
+
+  if (!parent) return;
+
+  parent.addEventListener("click", function (event) {
+    const clickedElement = event.target;
+    if (!clickedElement.matches(buttonSelector)) return;
+
+    const targetSection = clickedElement.dataset.target;
+    if (!targetSection) return;
+
+    // Remove active class from all sections
+    document
+      .querySelectorAll(sectionSelector)
+      .forEach((section) => section.classList.remove(activeClass));
+
+    // Add active class to the selected section
+    const activeSection = document.querySelector(
+      `${sectionSelector}[data-target="${targetSection}"]`
+    );
+    if (activeSection) {
+      activeSection.classList.add(activeClass);
+    }
+  });
+}
+// ✅ Activate the function
+changeActivePage(
+  "#header",
+  ".header-btn",
+  "#page-content section",
+  "active-section"
+);
+// forms-grid Script
+const pageFormsContent = [
+  {
+    title: "طلب حجز مساعدة رعاية منزلية",
+    badge: "Thaat.co",
+    link: "https://thaat.co/%D8%AD%D8%AC%D8%B2-%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9/",
+  },
+  {
+    title: "طلب اقامة مساعدة رعاية منزلية",
+    badge: "Thaat.co",
+    link: "https://thaat.co/forms-group/",
+  },
+  {
+    title: "ارسل طلبك لخدمة النقل غير الاسعافي",
+    badge: "Thaat.co",
+    link: "https://thaat.co/%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%A5%D8%B3%D8%B9%D8%A7%D9%81%D9%8A-%D9%88-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A/",
+  },
+  {
+    title: "طلب موعد لزيارة طبية منزلية",
+    badge: "Thaat.co",
+    link: "https://thaat.co/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%B9%D8%AF-%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9/",
+  },
+  {
+    title: "حجز موعد لدى الدكتور / على زائري",
+    badge: "Thaat.co",
+    link: "https://thaat.co/%D8%AD%D8%AC%D8%B2-%D9%85%D9%88%D8%B9%D8%AF-%D9%85%D8%B9-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%B9%D9%84%D9%8A-%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A",
+  },
+  {
+    title: "طلب موعد لزيارة طبية منزلية",
+    badge: "دكتور فوراً",
+    link: "https://doctorsvisithome.com/%d8%b7%d9%84%d8%a8-%d9%85%d9%88%d8%b9%d8%af-%d9%84%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d8%b7%d8%a8%d9%8a%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/",
+  },
+  {
+    title: "طلب حجز خدمات رعاية منزلية",
+    badge: "Thaat.SA",
+    link: "https://thaat.sa/home-care-services-booking/",
+  },
+
+];
+const formsGrid = document.getElementById("forms-grid");
+pageFormsContent.forEach((form) => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+  card.innerHTML = `
+    <div class="forms-box">
+      <h2>${form.title}</h2>
+      <h3>${form.badge}</h3>
+      <div class="forms-btns">
+        <button class="open-link" data-link="${form.link}">فتح الرابط</button>
+        <button class="copy-link" data-link="${form.link}">نسخ الرابط</button>
+        <button class="share-link" data-link="${form.link}"> مشاركة عبر الوتساب</button>
+      </div>
+    </div>
+  `;
+  formsGrid.appendChild(card);
+});
+document.addEventListener("click", function (event) {
+  const target = event.target;
+  const link = target.getAttribute("data-link");
+
+  if (target.classList.contains("open-link")) {
+    window.open(link, "_blank");
+  }
+
+  if (target.classList.contains("copy-link")) {
+    navigator.clipboard.writeText(link).then(() => {
+      alert("تم نسخ الرابط بنجاح!");
+    }).catch(err => {
+      console.error("خطأ في النسخ:", err);
+    });
+  }
+
+  if (target.classList.contains("share-link")) {
+    const title = target.closest(".forms-box").querySelector("h2").innerText; 
+    const message = `${title} من ذات \n${link}`; 
+    const whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, "_blank");
+  }
+});
+
+
+// prices_and_files
+const priceBoxContent = [
+
+  {
+    title: "اسعار جميع الخدمات",
+    type: "link",
+    type_text: "ملف اكسيل",
+    spanContent: " عرض  في الدريف",
+    link: "https://docs.google.com/file/d/14_Y4AmM4Q5-XppCnL7UZacbZLDH_Y7tv/view",
+  },
+  {
+    title: "ملف اسعار اقامة التمريض (مُعين)",
+    type: "link",
+    type_text: "ملف اكسيل",
+    spanContent: " عرض  في الدريف",
+    link: "https://docs.google.com/spreadsheets/d/1SumDwuFWKoQh8nYcCHNwK5f-4hzrRs8_Pr2EHcgRego/edit?usp=sharing",
+  },
+  
+     {
+     title: "اسعار اقامة التمريض للعميل",
+     type: "link",
+     type_text: "PDF",
+     spanContent: " عرض  في الدريف",
+     link: "https://drive.google.com/file/d/1dbUQIYhh8Cr_UJzdoqloNG0TEJ6g6mHm/view?usp=sharing",
+   },
+];
+
+const pricesGrid = document.getElementById("prices-grid");
+priceBoxContent.forEach((price) => {
+  const card = document.createElement("div");
+  card.classList.add("prices-box");
+  card.innerHTML = `
+            <h2>${price.title}</h2>
+            <h3>نوع الملف : <span>${price.type_text}</span></h3>
+${price.type === 'link' ?  `<a href="${price.link}" target="_blank">${price.spanContent}</a>` : `<a href="${price.link}">${price.spanContent}</a>`}
+  `;
+  pricesGrid.appendChild(card);
+});
+// ADD JS For Whats
+   </script>
+  <!-- disable right click -->
+ <script>
+    (function securePage() {
+      // منع الكليك اليمين
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+      // منع الاختصارات مثل F12 و Ctrl+Shift+I
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && e.key === "I") ||
+          (e.ctrlKey && e.shiftKey && e.key === "J") ||
+          (e.ctrlKey && e.key === "U")) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+  </script> 
+</body>
+</html>
